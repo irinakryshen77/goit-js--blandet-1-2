@@ -114,3 +114,42 @@ function showPackingProgress(quantity) {
 showPackingProgress(3);
 showPackingProgress(1);
 showPackingProgress(0);
+
+function createOrderSummary(
+  productName,
+  price,
+  quantity,
+  isPremium,
+  deliveryType
+) {
+  //price goods...
+  const subtotal = calculateSubtotal(price, quantity);
+  //check price
+  if (subtotal === 0) {
+    return 'order can not maches';
+  }
+  //get discount summ
+  const discount = calculateDiscount(subtotal, isPremium);
+  //get price delivery
+  const deliveryPrice = getDeliveryPrice(deliveryType);
+  //check validaty delive
+  if (deliveryPrice === -1) {
+    return 'nevidomiy metod delivery ';
+  }
+  //calcullate finall summ
+  const total = subtotal - discount + deliveryPrice;
+  //call function packing
+  showPackingProgress();
+  return `Товар: ${productName}. Кількість: ${quantity}. До сплати : ${total} ГРН.`;
+}
+console.log(createOrderSummary('Навушники', 250, 4, true, 'standard'));
+// Товар: Навушники. Кількість: 4. До сплати: 980 грн.
+
+console.log(createOrderSummary('Клавіатура', 800, 1, true, 'pickup'));
+// Товар: Клавіатура. Кількість: 1. До сплати: 760 грн.
+
+console.log(createOrderSummary('Миша', 500, 0, false, 'express'));
+// Замовлення неможливо оформити
+
+console.log(createOrderSummary('Монітор', 5000, 1, false, 'drone'));
+// Невідомий спосіб доставки
