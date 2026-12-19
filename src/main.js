@@ -88,3 +88,29 @@ console.log(getDeliveryPrice('pickup')); // 0
 console.log(getDeliveryPrice('standard')); // 80
 console.log(getDeliveryPrice('express')); // 150
 console.log(getDeliveryPrice('drone')); // -1
+
+//Етап 4 — Процес пакування
+
+//Створіть функцію showPackingProgress(quantity), яка за допомогою циклу for послідовно виводить у консоль повідомлення для кожної одиниці товару.
+
+//Наприклад, виклик showPackingProgress(3) повинен вивести:
+
+//Пакуємо товар 1 з 3
+//Пакуємо товар 1 з 3
+//Пакуємо товар 2 з 3
+//Пакуємо товар 3 з 3
+//Якщо кількість менша або дорівнює нулю, функція повинна вивести повідомлення Немає товарів для
+//  пакування і завершити роботу.
+
+function showPackingProgress(quantity) {
+  for (let i = 1; i <= quantity; i++) {
+    console.log(`Пакуємо товар:${i} з ${quantity}`);
+  }
+  if (quantity <= 0) {
+    console.log('Немає товарів для пакування');
+    return;
+  }
+}
+showPackingProgress(3);
+showPackingProgress(1);
+showPackingProgress(0);
